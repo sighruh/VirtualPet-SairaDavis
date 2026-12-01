@@ -15,6 +15,7 @@ public class Main {
 		Pet myPet = new Pet(type, name);
 		
 		// Displays current status
+		boolean running = true;
 		while(running) {
 			myPet.updateStats();
 			System.out.println("Pet type: " + myPet.getType() + "Pet name: " + myPet.getName());
