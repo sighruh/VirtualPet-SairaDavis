@@ -37,7 +37,7 @@ public class ActivityLog {
 			return;
 		}
 
-		if(head.next == null) {
+		if(head.next == null) { 
 			head = null;
 			size--;
 			return;

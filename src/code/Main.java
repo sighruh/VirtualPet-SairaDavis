@@ -23,6 +23,8 @@ public class Main {
 			System.out.println("Hunger: " + myPet.getHunger() + Pet.getMaxLevel());
 			System.out.println("Energy: " + myPet.getEnergy() + Pet.getMaxLevel());
 			System.out.println("Happiness: " + myPet.getHappiness() + Pet.getMaxLevel());
+			System.out.println("\n====Recent Acivity====");
+			System.out.println(myPet.getActivityLog().toString());
 			
 			// Check if pet needs attention
 			if(myPet.needsAttention()) {

@@ -18,6 +18,7 @@ public class Pet {
     private long lastUpdate;
     private TrickList tricks;
     private PawPoints points;
+    private ActivityLog activityLog;
 
 
     public Pet(String name, String type) {
@@ -32,6 +33,7 @@ public class Pet {
 		this.lastUpdate = System.currentTimeMillis();
 		this.tricks = new TrickList();
 		this.points = new PawPoints();
+		this.activityLog = new ActivityLog(5);
 	}
 
 	// Actions
@@ -80,6 +82,7 @@ public class Pet {
             // If energy hits the minimum level, make the pet sleep
             if (energy <= MIN_LEVEL) {
                 state = "sleeping";
+                activityLog = addEntry(myPet.getName + " fell asleep from exhaustion "")
             }
         }
         
