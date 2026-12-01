@@ -1,0 +1,222 @@
+package code;
+
+public class Pet {
+    // Constants
+    private static final int MIN_LEVEL = 0;
+    private static final int MAX_LEVEL = 30;
+    private static final int WARNING_LEVEL = 15;
+    private static final long INTERVAL_MS = 30000;
+
+    // Fields
+    private String name;
+    private String type;
+    private int age;
+    private int happiness;
+    private int hunger;      // higher = more full
+    private int energy;
+    private String state;    // "idle", "sleeping", "playing"
+    private long lastUpdate;
+    private TrickList tricks;
+    private PawPoints points;
+
+
+    public Pet(String name, String type) {
+		super();
+		this.name = name;
+		this.type = type;
+		this.age = 0;
+		this.happiness = 20;
+		this.hunger = 20;
+		this.energy = 20;
+		this.state = "idle";
+		this.lastUpdate = System.currentTimeMillis();
+		this.tricks = new TrickList();
+		this.points = new PawPoints();
+	}
+
+	// Actions
+    public void feed(Item item) {
+    	updateStats();
+        hunger = changeStat(hunger, item.getHungerChange());
+        energy = changeStat(energy, item.getEnergyChange());
+    }
+
+    public void play(Item toy) {
+        updateStats();
+        state = "playing";
+        happiness = changeStat(happiness,toy.getHappinessChange());
+        energy = changeStat(energy, -10);
+    }
+
+    public void sleep() {
+        updateStats();
+        state = "sleeping";
+    }
+
+    public void wakeUp() {
+        state = "idle";
+    }
+
+    // Time and stats logic
+    public void updateStats() {
+    	long currentTime = System.currentTimeMillis();
+    	long timePassed = currentTime - lastUpdate;
+    	
+    	int intervals = (int)(timePassed / INTERVAL_MS);
+    	
+    	for (int i = 0; i < intervals; i++) {
+            if (state.equals("sleeping")) {
+                energy = changeStat(energy, 5); // Gain energy while sleeping
+                hunger = changeStat(hunger, -2); // Slowly gets hungry
+            } else if (state.equals("playing")) {
+                energy = changeStat(energy, -5); // Lose energy faster while playing
+                happiness = changeStat(happiness, 2);
+            } else {
+                // Default "idle" state
+                hunger = changeStat(hunger, -3);
+                energy = changeStat(energy, -1);
+            }
+            
+            // If energy hits the minimum level, make the pet sleep
+            if (energy <= MIN_LEVEL) {
+                state = "sleeping";
+            }
+        }
+        
+        // Move lastUpdate forward by the total time we just processed
+        if (intervals > 0) {
+            lastUpdate = lastUpdate + intervals * INTERVAL_MS;
+        }
+    }
+
+    private int changeStat(int current, int change) {
+        int result = current + change;
+        
+        // Limit the result so it doesn't go below MIN or above MAX
+        if (result < MIN_LEVEL) {
+            return MIN_LEVEL;
+        }
+        if (result > MAX_LEVEL) {
+            return MAX_LEVEL;
+        }
+        return result;
+    }
+
+    // Checks
+    public boolean needsAttention() {
+        updateStats();       
+        // Return true if any stat has dropped to or below the warning level
+        return (hunger <= WARNING_LEVEL) || (energy <= WARNING_LEVEL) || (happiness <= WARNING_LEVEL);
+    }
+
+    public boolean isSadInBed() {
+        updateStats();
+        // Return true if the pet is sleeping AND all three main stats are at 0 (MIN_LEVEL)
+        return state.equals("sleeping") && (hunger == MIN_LEVEL) && (energy == MIN_LEVEL) && (happiness == MIN_LEVEL);
+    }
+
+    // Display and getters
+    public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getType() {
+		return type;
+	}
+
+	public void setType(String type) {
+		this.type = type;
+	}
+
+	public int getAge() {
+		return age;
+	}
+
+	public void setAge(int age) {
+		this.age = age;
+	}
+
+	public int getHappiness() {
+		return happiness;
+	}
+
+	public void setHappiness(int happiness) {
+		this.happiness = happiness;
+	}
+
+	public int getHunger() {
+		return hunger;
+	}
+
+	public void setHunger(int hunger) {
+		this.hunger = hunger;
+	}
+
+	public int getEnergy() {
+		return energy;
+	}
+
+	public void setEnergy(int energy) {
+		this.energy = energy;
+	}
+
+	public String getState() {
+		return state;
+	}
+
+	public void setState(String state) {
+		this.state = state;
+	}
+
+	public long getLastUpdate() {
+		return lastUpdate;
+	}
+
+	public void setLastUpdate(long lastUpdate) {
+		this.lastUpdate = lastUpdate;
+	}
+
+	public TrickList getTricks() {
+		return tricks;
+	}
+
+	public void setTricks(TrickList tricks) {
+		this.tricks = tricks;
+	}
+
+	public PawPoints getPoints() {
+		return points;
+	}
+
+	public void setPoints(PawPoints points) {
+		this.points = points;
+	}
+
+	public static int getMinLevel() {
+		return MIN_LEVEL;
+	}
+
+	public static int getMaxLevel() {
+		return MAX_LEVEL;
+	}
+
+	public static int getWarningLevel() {
+		return WARNING_LEVEL;
+	}
+
+	public static long getIntervalMs() {
+		return INTERVAL_MS;
+	}
+	
+	// toString
+	@Override
+	public String toString() {
+		return "Pet [name=" + name + ", type=" + type + ", age=" + age + ", happiness=" + happiness + ", hunger="
+				+ hunger + ", energy=" + energy + ", state=" + state + ", lastUpdate=" + lastUpdate + "]";
+	}
+}
+
