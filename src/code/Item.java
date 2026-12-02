@@ -6,14 +6,16 @@ package code;
 		private int hungerChange;
 		private int energyChange;
 		private int happinessChange;
+		private int price;
 		
 		// Constructors
-		public Item(String name, int hungerChange, int energyChange, int happinessChange) {
+		public Item(String name, int hungerChange, int energyChange, int happinessChange, int price) {
 			super();
 			this.name = name;
 			this.hungerChange = hungerChange;
 			this.energyChange = energyChange;
 			this.happinessChange = happinessChange;
+			this.price = price;
 		}
 
 		// Setters and getters
@@ -49,10 +51,18 @@ package code;
 			this.happinessChange = happinessChange;
 		}
 		
+		public int getPrice() {
+			return price;
+		}
+
+		public void setPrice(int price) {
+			this.price = price;
+		}
+
 		// toString
 		@Override
 		public String toString() {
 			return "Item [name=" + name + ", hungerChange=" + hungerChange + ", energyChange=" + energyChange
-					+ ", happinessChange=" + happinessChange + "]";
+					+ ", happinessChange=" + happinessChange + ", price=" + price + "]";
 		}
 }
