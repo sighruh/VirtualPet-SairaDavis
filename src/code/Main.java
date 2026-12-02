@@ -24,7 +24,12 @@ public class Main {
 			System.out.println("Energy: " + myPet.getEnergy() + Pet.getMaxLevel());
 			System.out.println("Happiness: " + myPet.getHappiness() + Pet.getMaxLevel());
 			System.out.println("\n====Recent Acivity====");
-			System.out.println(myPet.getActivityLog().toString());
+			
+			if(myPet.getLog() != null && !myPet.getLog().isEmpty()) {
+				System.out.println(myPet.getLog().toString());
+			} else {
+				System.out.println("No recent activity");
+			}
 			
 			// Check if pet needs attention
 			if(myPet.needsAttention()) {
@@ -44,6 +49,7 @@ public class Main {
 			System.out.println("6. Save and exit game");
 			int choice = nextInt();
 			
+			// Choices the user can choose from
 			switch(choice) {
 				case 1:
 					myPet.feed(food); // Change later?

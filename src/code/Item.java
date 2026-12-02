@@ -1,7 +1,7 @@
 package code;
 
 	public class Item {
-		//Fields
+		// Fields
 		private String name;
 		private int hungerChange;
 		private int energyChange;
