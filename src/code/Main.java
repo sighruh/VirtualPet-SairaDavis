@@ -5,11 +5,11 @@ public class Main {
 	public static void main(String [] args) {
 		Scanner scanner = new Scanner(System.in);
 		
-		// Welcome in user
+		// Welcome in the user
 		System.out.println("====Welcome to VirtualPet====");
 		System.out.println("Enter your pet type: ");
 		String type = scanner.nextLine();
-		System.out.println("Enter your pet's name");
+		System.out.println("Enter your pet's name: ");
 		String name = scanner.nextLine();
 		
 		Pet myPet = new Pet(type, name);

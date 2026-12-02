@@ -8,23 +8,23 @@ public class Pet {
     private static final long INTERVAL_MS = 30000;
 
     // Fields
-    private String name;
     private String type;
+    private String name;
     private int age;
     private int happiness;
-    private int hunger;      // higher = more full
+    private int hunger; // higher = more full
     private int energy;
-    private String state;    // "idle", "sleeping", "playing"
+    private String state; // "idle", "sleeping", "playing"
     private long lastUpdate;
     private TrickList tricks;
     private PawPoints points;
-    private ActivityLog activityLog;
+    private ActivityLog log;
 
-
-    public Pet(String name, String type) {
+    // Constructors
+    public Pet(String type, String name) {
 		super();
-		this.name = name;
 		this.type = type;
+		this.name = name;
 		this.age = 0;
 		this.happiness = 20;
 		this.hunger = 20;
@@ -33,7 +33,7 @@ public class Pet {
 		this.lastUpdate = System.currentTimeMillis();
 		this.tricks = new TrickList();
 		this.points = new PawPoints();
-		this.activityLog = new ActivityLog(5);
+		this.log = new ActivityLog(10);
 	}
 
 	// Actions
@@ -41,6 +41,7 @@ public class Pet {
     	updateStats();
         hunger = changeStat(hunger, item.getHungerChange());
         energy = changeStat(energy, item.getEnergyChange());
+        log.addEntry("Fed " + name);
     }
 
     public void play(Item toy) {
@@ -48,15 +49,19 @@ public class Pet {
         state = "playing";
         happiness = changeStat(happiness,toy.getHappinessChange());
         energy = changeStat(energy, -10);
+        log.addEntry("Played with " + name);
     }
 
     public void sleep() {
         updateStats();
         state = "sleeping";
+        log.addEntry(name + "went to sleep");
     }
 
     public void wakeUp() {
+    	updateStats();
         state = "idle";
+        log.addEntry(name + "woke up");
     }
 
     // Time and stats logic
@@ -82,7 +87,7 @@ public class Pet {
             // If energy hits the minimum level, make the pet sleep
             if (energy <= MIN_LEVEL) {
                 state = "sleeping";
-                activityLog = addEntry(myPet.getName + " fell asleep from exhaustion "")
+                log.addEntry(name + " fell asleep from exhaustion");
             }
         }
         
@@ -94,7 +99,6 @@ public class Pet {
 
     private int changeStat(int current, int change) {
         int result = current + change;
-        
         // Limit the result so it doesn't go below MIN or above MAX
         if (result < MIN_LEVEL) {
             return MIN_LEVEL;
@@ -118,21 +122,21 @@ public class Pet {
         return state.equals("sleeping") && (hunger == MIN_LEVEL) && (energy == MIN_LEVEL) && (happiness == MIN_LEVEL);
     }
 
-    // Display and getters
-    public String getName() {
-		return name;
-	}
-
-	public void setName(String name) {
-		this.name = name;
-	}
-
-	public String getType() {
+    // Setters and getters
+    public String getType() {
 		return type;
 	}
 
 	public void setType(String type) {
 		this.type = type;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
 	}
 
 	public int getAge() {
@@ -198,7 +202,15 @@ public class Pet {
 	public void setPoints(PawPoints points) {
 		this.points = points;
 	}
+	
+	public ActivityLog getLog() {
+		return log;
+	}
 
+	public void setLog(ActivityLog log) {
+		this.log = log;
+	}
+	
 	public static int getMinLevel() {
 		return MIN_LEVEL;
 	}
@@ -218,7 +230,7 @@ public class Pet {
 	// toString
 	@Override
 	public String toString() {
-		return "Pet [name=" + name + ", type=" + type + ", age=" + age + ", happiness=" + happiness + ", hunger="
+		return "Pet [type=" + type + ", name=" + name + ", age=" + age + ", happiness=" + happiness + ", hunger="
 				+ hunger + ", energy=" + energy + ", state=" + state + ", lastUpdate=" + lastUpdate + "]";
 	}
 }

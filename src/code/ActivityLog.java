@@ -5,7 +5,7 @@ public class ActivityLog {
 		private String message;
 		private Node next;
 
-		private Node(String Message) {
+		private Node(String message) {
 			this.message = message;
 			this.next = null;
 		}
@@ -21,8 +21,8 @@ public class ActivityLog {
 		this.size = 0;
 	}
 
-	private void addEntry(String message) {
-		Node node = new Node(message);
+	public void addEntry(String message) {
+		Node newNode = new Node(message);
 		newNode.next = head;
 		head = newNode;
 		size++;
@@ -33,7 +33,7 @@ public class ActivityLog {
 	}
 
 	private void trimOldest() {
-		if(head == null); {
+		if(head == null) {
 			return;
 		}
 
@@ -59,13 +59,15 @@ public class ActivityLog {
 		public int getSize() {
 			return size;
 		}
-
+		
+		// toString
+		@Override
 		public String toString() {
 			StringBuilder stringbuilder = new StringBuilder();
 			Node current = head;
 
 			while (current != null) {
-				stringbuilder.append(current.next).append("\n");
+				stringbuilder.append(current.message).append("\n");
 				current = current.next;
 			}
 			return stringbuilder.toString();
