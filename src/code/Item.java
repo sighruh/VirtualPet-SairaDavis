@@ -1,68 +1,80 @@
 package code;
 
-	public class Item {
-		// Fields
-		private String name;
-		private int hungerChange;
-		private int energyChange;
-		private int happinessChange;
-		private int price;
-		
-		// Constructors
-		public Item(String name, int hungerChange, int energyChange, int happinessChange, int price) {
-			super();
-			this.name = name;
-			this.hungerChange = hungerChange;
-			this.energyChange = energyChange;
-			this.happinessChange = happinessChange;
-			this.price = price;
-		}
+public class Item {
+	// Fields
+	private String name;
+	private String itemDescription;
+	private int hungerChange;
+	private int energyChange;
+	private int happinessChange;
+	private int price;
 
-		// Setters and getters
-		public String getName() {
-			return name;
-		}
+	// Constructors
+	public Item(String name, String itemDescription, int hungerChange, int energyChange, int happinessChange,
+			int price) {
+		super();
+		this.name = name;
+		this.itemDescription = itemDescription;
+		this.hungerChange = hungerChange;
+		this.energyChange = energyChange;
+		this.happinessChange = happinessChange;
+		this.price = price;
+	}
 
-		public void setName(String name) {
-			this.name = name;
-		}
+	// Setters and getters
+	public String getName() {
+		return name;
+	}
 
-		public int getHungerChange() {
-			return hungerChange;
-		}
+	public void setName(String name) {
+		this.name = name;
+	}
 
-		public void setHungerChange(int hungerChange) {
-			this.hungerChange = hungerChange;
-		}
+	public String getItemDescription() {
+		return itemDescription;
+	}
 
-		public int getEnergyChange() {
-			return energyChange;
-		}
+	public void setItemDescription(String itemDescription) {
+		this.itemDescription = itemDescription;
+	}
 
-		public void setEnergyChange(int energyChange) {
-			this.energyChange = energyChange;
-		}
+	public int getHungerChange() {
+		return hungerChange;
+	}
 
-		public int getHappinessChange() {
-			return happinessChange;
-		}
+	public void setHungerChange(int hungerChange) {
+		this.hungerChange = hungerChange;
+	}
 
-		public void setHappinessChange(int happinessChange) {
-			this.happinessChange = happinessChange;
-		}
-		
-		public int getPrice() {
-			return price;
-		}
+	public int getEnergyChange() {
+		return energyChange;
+	}
 
-		public void setPrice(int price) {
-			this.price = price;
-		}
+	public void setEnergyChange(int energyChange) {
+		this.energyChange = energyChange;
+	}
+
+	public int getHappinessChange() {
+		return happinessChange;
+	}
+
+	public void setHappinessChange(int happinessChange) {
+		this.happinessChange = happinessChange;
+	}
+
+	public int getPrice() {
+		return price;
+	}
+
+	public void setPrice(int price) {
+		this.price = price;
+	}
 
 		// toString
 		@Override
 		public String toString() {
-			return "Item [name=" + name + ", hungerChange=" + hungerChange + ", energyChange=" + energyChange
-					+ ", happinessChange=" + happinessChange + ", price=" + price + "]";
+			return "Item [name=" + name + ", itemDescription=" + itemDescription + ", hungerChange=" + hungerChange
+					+ ", energyChange=" + energyChange + ", happinessChange=" + happinessChange + ", price=" + price
+					+ "]";
 		}
 }

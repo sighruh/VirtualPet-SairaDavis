@@ -10,10 +10,9 @@ public class Pet {
     // Fields
     private String type;
     private String name;
-    private int age;
     private int happiness;
     private int hunger; // higher = more full
-    private int energy;
+    private int energy; // higher = more energy
     private String state; // "idle", "sleeping", "playing"
     private long lastUpdate;
     private TrickList tricks;
@@ -25,7 +24,6 @@ public class Pet {
 		super();
 		this.type = type;
 		this.name = name;
-		this.age = 0;
 		this.happiness = 20;
 		this.hunger = 20;
 		this.energy = 20;

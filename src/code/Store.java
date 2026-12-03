@@ -1,13 +1,13 @@
 package code;
 
+import java.util.*;
 import java.time.LocalDate;
 import java.util.*;
 
 public class Store {
-		private Map<String, Item> inventory;
+		private HashMap<String, Item> inventory = new HashMap<>();
 		
 		public Store() {
-			this.inventory = new HashMap<>();
 			DefaultStock();
 			SeasonalStock();
 		}
@@ -15,17 +15,17 @@ public class Store {
 		// This is the regular stock that is accessible all-year round
 		private void DefaultStock() {
 			// Food and Drinks
-			addItem("Kibble", new Item("Kibble", "A crunchy filling meal.", 10, 0, 2, 5)); // Will fix numbers later
-			addItem("Seeds", new Item("Seeds", "A meal of assorted seeds.", 10, 0, 2, 5));
-			addItem("Insects", new Item("Insects", "A high protien meal.", 10, 0, 2, 5));
-			addItem("Fruits", new Item("Fruit", "A sweet hearty meal.", 10, 0, 2, 5));
-			addItem("Veggies", new Item("Veggies", "A meal rich in nutrients and fiber.", 10, 0, 2, 5));
-			addItem("Fresh Meat", new Item("Fresh Meat", "A fresh meal for our meateaters.", 10, 0, 2, 5));
-			addItem("Water", new Item("Water", "A cool refreshing drink.", 10, 0, 2, 5));
+			inventory.put("kibble", new Item("kibble", "a crunchy filling meal.", 10, 0, 2, 5)); // Will fix numbers later
+			inventory.put("seeds", new Item("seeds", "a meal of assorted seeds.", 10, 0, 2, 5));
+			inventory.put("insects", new Item("insects", "a high protien meal.", 10, 0, 2, 5));
+			inventory.put("fruits", new Item("fruit", "a sweet hearty meal.", 10, 0, 2, 5));
+			inventory.put("veggies", new Item("veggies", "a meal rich in nutrients and fiber.", 10, 0, 2, 5));
+			inventory.put("fresh Meat", new Item("fresh meat", "a fresh meal for our meateaters.", 10, 0, 2, 5));
+			inventory.put("water", new Item("water", "a cool refreshing drink.", 10, 0, 2, 5));
 			// Toys
-			addItem("Frizbee", new Item("Frizbee", "A flying disc your pet can catch.", 0, -5, 10, 10));
-			addItem("Ball", new Item("Ball", "A rubber ball that your pet can catch.", 0, -5, 10, 10));
-			addItem("Stuffed Animal", new Item("Stuffed Animal", "A fuzzy, soft stuffed animal your pet can cuddle with.", 0, -5, 10, 10));
+			inventory.put("frizbee", new Item("frizbee", "a flying disc your pet can catch.", 0, -5, 10, 10));
+			inventory.put("ball", new Item("ball", "a rubber ball that your pet can catch.", 0, -5, 10, 10));
+			inventory.put("stuffed animal", new Item("stuffed animal", "a fuzzy, soft stuffed animal your pet can cuddle with.", 0, -5, 10, 10));
 		}
 		
 		// This is the seasonal stock unlocked during certain times of the year
@@ -34,21 +34,21 @@ public class Store {
 			
 			// Summer months (June - August)
 			if(currentMonth >= 6 && currentMonth <= 8) {
-				addItem("Ice Cream", new Item("Ice Cream", "A creamy, cool treat.", 10, 0, 2, 5));
-				addItem("Shaved Ice", new Item("A cool refreshing treat to beat the heat.", 10, 0, 2, 5));
+				inventory.put("ice cream", new Item("ice cream", "a creamy, cool treat.", 10, 0, 2, 5));
+				inventory.put("shaved ice", new Item("shaved ice", "a cool refreshing treat to beat the heat.", 10, 0, 2, 5));
 				// Add items
 			}
 			
 			// Fall months (September - November)
 			else if(currentMonth >= 9 && currentMonth <= 11) {
-				addItem("Pumpkin Pie", new Item("Pumpkin Pie", "A sweet savory pie", 10, 0, 2, 5));
+				inventory.put("pumpkin pie", new Item("pumpkin pie", "a sweet savory pie", 10, 0, 2, 5));
 				// Add another treat
 				// Add items
 			}
 			
 			// Winter months (December - February)
 			else if(currentMonth >= 12 && currentMonth <= 2) {
-				addItem("Hot Carob", new Item("Hot Carob", "A hot drink that tastes like chocolate"));
+				inventory.put("hot carob", new Item("hot carob", "a hot drink that tastes like chocolate", 10, 0, 2, 5));
 				// Add another treat 
 				// Add items
 			}
@@ -58,7 +58,7 @@ public class Store {
 		public Item findItem(String name) {
 			if(name == null)
 				return null;
-				return inventory.get(name.trim().toLowerCase());
+			return inventory.get(name.trim().toLowerCase());
 		}
 		
 		// Adds an item to the store
@@ -85,9 +85,9 @@ public class Store {
 		// Displays the store to user
 		public void displayStore() {
 			System.out.println("\n====Pet Store====");
-			for(Item item : inventory.values()); {
+			for(Item item : inventory.values()) {
 				System.out.println(" - " + item);
 			}
-		System.out.println("============================");	
+			System.out.println("============================");
 		}
 }
