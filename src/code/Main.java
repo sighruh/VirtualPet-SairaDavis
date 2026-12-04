@@ -24,6 +24,7 @@ public class Main {
 			System.out.println("Hunger: " + myPet.getHunger() + Pet.getMaxLevel());
 			System.out.println("Energy: " + myPet.getEnergy() + Pet.getMaxLevel());
 			System.out.println("Happiness: " + myPet.getHappiness() + Pet.getMaxLevel());
+			System.out.println("PawPoints: " + myPet.getPoints().getPoints());
 			System.out.println("\n====Recent Activity====");
 			// Displays recent activity
 			if(myPet.getLog() != null && !myPet.getLog().isEmpty()) {
@@ -42,36 +43,51 @@ public class Main {
 			
 			// Menu
 			System.out.println("/What would you like to do with your pet?");
+			System.out.println("Enter your choice using 1-6");
 			System.out.println("1. Give your pet food");
 			System.out.println("2. Play with your pet");
-			System.out.println("3. Dress your pet");
-			System.out.println("4. Put your pet to sleep");
-			System.out.println("5. Wake your pet up");
-			System.out.println("6. Go to the Store");
-			System.out.println("7. Save and exit game");
-			int choice = nextInt();
+			System.out.println("3. Put your pet to sleep");
+			System.out.println("4. Wake your pet up");
+			System.out.println("5. Go to the store");
+			System.out.println("6. Save and exit game");
+			int choice = scanner.nextInt();
+			scanner.nextLine();
 			
 			// Choices the user can choose from
 			switch(choice) {
 				case 1:
-					myPet.feed(food); // Change later?
-					System.out.println("You gave " + myPet.getName() + "some food. They are happy.");
+					if(myPet.getInventory().isEmpty()); {
+						System.out.println("Your inventory is empty. You can buy food at the store");
+						break;
+					}
+					
+					// This displays the user's inventory
+					myPet.getInventory().displayInventory();
+					System.out.println("Type the food you would like to give your pet");
+					String foodChoice = scanner.nextLine();
+					
+					// This takes the user's choice from the inventory
+					Item enteredFood = myPet.getInventory().useItem(foodChoice);
+					
+					if(enteredFood != null) {
+						myPet.feed(enteredFood);
+						System.out.println("You gave " + myPet.getName() + " a " + enteredFood.getName() + " . (+10 PawPoints)");
+					} else {
+						System.out.println("Uh oh. You don't have this item.");
+					}
 					break;
+					
 				case 2:
 					myPet.play(toy); // Change later?
 					System.out.println("You are now playing with " + myPet.getName() + "using a" + toy + " ."); // Fix later
-					break;
-				case 3:
-					myPet.dress(clothes); // Fix later
-					System.out.println("You put " + myPet.getName() + "in " + clothes); // Fix later
 					break;
 				case 4:
 					myPet.sleep();
 					System.out.println("You put " + myPet.getName() + "to sleep.");
 					break;
 				case 5:
-					myPet.wake();
-					System.out.println("You woke up" + myPet.getName());
+					myPet.wakeUp();
+					System.out.println("You woke up" + myPet.getName() + ".");
 					break;
 				case 6:
 					petStore.displayStore();

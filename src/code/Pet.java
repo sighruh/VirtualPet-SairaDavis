@@ -137,14 +137,6 @@ public class Pet {
 		this.name = name;
 	}
 
-	public int getAge() {
-		return age;
-	}
-
-	public void setAge(int age) {
-		this.age = age;
-	}
-
 	public int getHappiness() {
 		return happiness;
 	}
@@ -228,7 +220,7 @@ public class Pet {
 	// toString
 	@Override
 	public String toString() {
-		return "Pet [type=" + type + ", name=" + name + ", age=" + age + ", happiness=" + happiness + ", hunger="
+		return "Pet [type=" + type + ", name=" + name + ", happiness=" + happiness + ", hunger="
 				+ hunger + ", energy=" + energy + ", state=" + state + ", lastUpdate=" + lastUpdate + "]";
 	}
 }
