@@ -11,12 +11,43 @@ public class Main {
 		
 		// Welcomes in the user
 		System.out.println("====Welcome to VirtualPet====");
-		System.out.println("Enter your pet type: "); // User can input any pet they would like to adopt
-		String type = scanner.nextLine();
-		System.out.println("Enter your pet's name: "); // User can input their chosen pet's name
-		String name = scanner.nextLine();
+		System.out.println("Choose the animal you want to adopt");
+		System.out.println("1. Cat");
+		System.out.println("2. Dog");
+		System.out.println("3. Bird");
+		System.out.println("4. Lizard");
+		System.out.println("5. Rabbit");
+		String petType = "";
 		
-		Pet myPet = new Pet(type, name);
+		boolean Choice = false;
+		while(!Choice) {
+			int petChoice = scanner.nextInt();
+			scanner.nextLine();
+			
+			// The user has to choose between 1-6
+			switch(petChoice) {
+				case 1: petType = "Cat";
+					Choice = true;
+					break;
+				case 2: petType = "Dog";
+					Choice = true;
+					break;
+				case 3: petType = "Bird";
+					Choice = true;
+					break;
+				case 4: petType = "Lizard";
+					Choice = true;
+					break;
+				case 5: petType = "Rabbit";
+					Choice = true;
+					break;
+			}
+		}
+		
+		System.out.println("Enter your pet's name: ");
+		String name = scanner.nextLine();
+	
+		Pet myPet = new Pet(petType, name);
 		Store petStore = new Store();
 		
 		// Displays current status
@@ -43,7 +74,7 @@ public class Main {
 				System.out.println("WARNING: " + myPet.getName() + "needs attention!");
 			}
 			if(myPet.isSadInBed()) {
-				System.out.println(myPet.getName() + "is sad and went to bed");
+				System.out.println(myPet.getName() + "is sad and went to bed.");
 			}
 			
 			// Menu: These are the options the user can see and choose from.
@@ -62,13 +93,13 @@ public class Main {
 			switch(choice) {
 				case 1:
 					if(myPet.getInventory().isEmpty()) {
-						System.out.println("Your inventory is empty. You can buy food at the store");
+						System.out.println("Your inventory is empty. You can buy food at the store.");
 						break;
 					}
 					
 					// This displays the user's inventory
 					myPet.getInventory().displayInventory();
-					System.out.println("Type the food you would like to give your pet");
+					System.out.println("Type the food you would like to give your pet.");
 					String foodChoice = scanner.nextLine();
 					
 					// This takes the user's choice from the inventory
@@ -76,18 +107,19 @@ public class Main {
 					
 					if(enteredFood != null) {
 						myPet.feed(enteredFood);
-						System.out.println("You gave " + myPet.getName() + " a " + enteredFood.getName() + " . (+10 PawPoints)");
 					} else {
 						System.out.println("Uh oh. You don't have this item.");
 					}
 					break;
 				case 2:
+					myPet.getInventory().displayInventory();
 					System.out.println("What toy would you like to use?");
 					String toyChoice = scanner.nextLine();
+					
 					Item toyItem = myPet.getInventory().useItem(toyChoice);
 					if(toyItem != null) {
 						myPet.play(toyItem);
-						System.out.print("Oops. You don't have that toy in your inventory at the momement");
+						System.out.print("Oops. You don't have that toy in your inventory at the momement.");
 					}
 					System.out.println("You are now playing with " + myPet.getName() + "using a" + toyItem + " ."); // Fix later
 					break;
@@ -126,8 +158,8 @@ public class Main {
 					
 			}
 			
-			if(choice < 1 && choice > 6) {
-				System.out.println("ERROR: Invalid choice. Please enter a number 1 - 6");
+			if(choice < 1 || choice > 6) {
+				System.out.println("ERROR: Invalid choice. Please enter a number 1 - 6.");
 				continue;
 			}
 			
