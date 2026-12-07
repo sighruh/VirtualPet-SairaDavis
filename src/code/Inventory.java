@@ -5,36 +5,30 @@ package code;
 import java.util.*;
 
 public class Inventory {
-	private HashMap<String, Item> items;
-	
-	// Constructor
-	public Inventory() {
-		this.items = new HashMap<>();
-	}
+	private HashMap<String, Item> myItems = new HashMap<>();
 	
 	// Displays the user's inventory
 	public void displayInventory() {
 		System.out.println("====Inventory====");
 		if(myItems.isEmpty()) {
-			System.out.println("Inventory is currently empty");
+			System.out.println("Inventory is currently empty.");
 		} else {
-			for(String key: myItems.keySet()) {
-				item currentItem = myItems.get(key);
-				System.out.println(currentItem.getName());
+			for(Item item: myItems.values()) {
+				System.out.println(item.getName());
 			}
 		}
 	}
 	
-	// Allows to add an item to the inventory
+	// Allows the addition of an item to the inventory
 	public void addItem(Item newItem) {
 		if(newItem != null) {
 			String key = newItem.getName().toLowerCase();
 			myItems.put(key, newItem);
-			System.out.println(newItem.getName() + " was added to your inventory");
+			System.out.println(newItem.getName() + " was added to your inventory.");
 		}
 	}
 	
-	// Uses an item that the user chose
+	// Uses an item that the user chose(Removes item)
 	public Item useItem(String itemName) {
 		if(itemName == null) {
 			return null;
@@ -53,10 +47,6 @@ public class Inventory {
 	
 	// Boolean checks to see if the inventory was empty
 	public boolean isEmpty() {
-		if(myItems.size() == 0) {
-			return true;
-		} else {
-			return false;
-		}
+		return myItems.isEmpty();
 	}
 }

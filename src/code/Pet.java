@@ -1,3 +1,6 @@
+// Class: Pet.java
+// Description: 
+
 package code;
 
 public class Pet {
@@ -18,6 +21,7 @@ public class Pet {
     private TrickList tricks;
     private PawPoints points;
     private ActivityLog log;
+    private Inventory inventory;
 
     // Constructors
     public Pet(String type, String name) {
@@ -32,6 +36,7 @@ public class Pet {
 		this.tricks = new TrickList();
 		this.points = new PawPoints();
 		this.log = new ActivityLog(10);
+		this.inventory = new Inventory();
 	}
 
 	// Actions
@@ -120,8 +125,8 @@ public class Pet {
         return state.equals("sleeping") && (hunger == MIN_LEVEL) && (energy == MIN_LEVEL) && (happiness == MIN_LEVEL);
     }
 
-    // Setters and getters
-    public String getType() {
+    // Getters and setters
+	public String getType() {
 		return type;
 	}
 
@@ -192,7 +197,7 @@ public class Pet {
 	public void setPoints(PawPoints points) {
 		this.points = points;
 	}
-	
+
 	public ActivityLog getLog() {
 		return log;
 	}
@@ -200,7 +205,15 @@ public class Pet {
 	public void setLog(ActivityLog log) {
 		this.log = log;
 	}
-	
+
+	public Inventory getInventory() {
+		return inventory;
+	}
+
+	public void setInventory(Inventory inventory) {
+		this.inventory = inventory;
+	}
+
 	public static int getMinLevel() {
 		return MIN_LEVEL;
 	}
@@ -216,12 +229,12 @@ public class Pet {
 	public static long getIntervalMs() {
 		return INTERVAL_MS;
 	}
-	
+
 	// toString
 	@Override
 	public String toString() {
-		return "Pet [type=" + type + ", name=" + name + ", happiness=" + happiness + ", hunger="
-				+ hunger + ", energy=" + energy + ", state=" + state + ", lastUpdate=" + lastUpdate + "]";
+		return "Pet [type=" + type + ", name=" + name + ", happiness=" + happiness + ", hunger=" + hunger + ", energy="
+				+ energy + ", state=" + state + ", lastUpdate=" + lastUpdate + ", tricks=" + tricks + ", points="
+				+ points + ", log=" + log + ", inventory=" + inventory + "]";
 	}
 }
-

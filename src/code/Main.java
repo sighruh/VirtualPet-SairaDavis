@@ -1,3 +1,6 @@
+// Class: Main.java
+// Description: Manages the main loop and handles the users choices throughout the game.
+
 package code;
 
 import java.util.*;
@@ -6,7 +9,7 @@ public class Main {
 	public static void main(String [] args) {
 		Scanner scanner = new Scanner(System.in);
 		
-		// Welcome in the user
+		// Welcomes in the user
 		System.out.println("====Welcome to VirtualPet====");
 		System.out.println("Enter your pet type: "); // User can input any pet they would like to adopt
 		String type = scanner.nextLine();
@@ -14,19 +17,21 @@ public class Main {
 		String name = scanner.nextLine();
 		
 		Pet myPet = new Pet(type, name);
+		Store petStore = new Store();
 		
 		// Displays current status
 		boolean running = true;
 		while(running) {
 			myPet.updateStats();
-			System.out.println("Pet type: " + myPet.getType() + "Pet name: " + myPet.getName());
+			System.out.println("Pet type: " + myPet.getType() + "\nPet name: " + myPet.getName());
 			System.out.println("Current state: " + myPet.getState());
 			System.out.println("Hunger: " + myPet.getHunger() + Pet.getMaxLevel());
 			System.out.println("Energy: " + myPet.getEnergy() + Pet.getMaxLevel());
 			System.out.println("Happiness: " + myPet.getHappiness() + Pet.getMaxLevel());
 			System.out.println("PawPoints: " + myPet.getPoints().getPoints());
 			System.out.println("\n====Recent Activity====");
-			// Displays recent activity
+			
+			// Displays recent activity log
 			if(myPet.getLog() != null && !myPet.getLog().isEmpty()) {
 				System.out.println(myPet.getLog().toString());
 			} else {
@@ -41,8 +46,8 @@ public class Main {
 				System.out.println(myPet.getName() + "is sad and went to bed");
 			}
 			
-			// Menu
-			System.out.println("/What would you like to do with your pet?");
+			// Menu: These are the options the user can see and choose from.
+			System.out.println("\nWhat would you like to do with your pet?");
 			System.out.println("Enter your choice using 1-6");
 			System.out.println("1. Give your pet food");
 			System.out.println("2. Play with your pet");
@@ -56,7 +61,7 @@ public class Main {
 			// Choices the user can choose from
 			switch(choice) {
 				case 1:
-					if(myPet.getInventory().isEmpty()); {
+					if(myPet.getInventory().isEmpty()) {
 						System.out.println("Your inventory is empty. You can buy food at the store");
 						break;
 					}
@@ -76,45 +81,54 @@ public class Main {
 						System.out.println("Uh oh. You don't have this item.");
 					}
 					break;
-					
 				case 2:
-					myPet.play(toy); // Change later?
-					System.out.println("You are now playing with " + myPet.getName() + "using a" + toy + " ."); // Fix later
+					System.out.println("What toy would you like to use?");
+					String toyChoice = scanner.nextLine();
+					Item toyItem = myPet.getInventory().useItem(toyChoice);
+					if(toyItem != null) {
+						myPet.play(toyItem);
+						System.out.print("Oops. You don't have that toy in your inventory at the momement");
+					}
+					System.out.println("You are now playing with " + myPet.getName() + "using a" + toyItem + " ."); // Fix later
 					break;
-				case 4:
+				case 3:
 					myPet.sleep();
 					System.out.println("You put " + myPet.getName() + "to sleep.");
 					break;
-				case 5:
+				case 4:
 					myPet.wakeUp();
-					System.out.println("You woke up" + myPet.getName() + ".");
+					System.out.println("You woke up " + myPet.getName() + ".");
 					break;
-				case 6:
-					petStore.displayStore();
+				case 5:
 					boolean shopping = true;
-					
 					while(shopping) {
-					System.out.println("You and " + myPet.getName() + " went to the store.");
-					System.out.println("Enter the name of the item you would like to buy.");
-					String itemName = scanner.nextLine();
+						petStore.displayStore();
+						System.out.println("You and " + myPet.getName() + " went to the store.");
+						System.out.println("Enter the name of the item you would like to buy.");
+						String itemName = scanner.nextLine();
 					
 					Item purchasedItem = petStore.findItem(itemName);
-					
 					if(purchasedItem != null) {
 						boolean success = petStore.purchaseItem(myPet, itemName);
 						if(success) {
 							shopping = false;
 						}
-					} else {
-						System.out.println("Item was not found. Please try again.");
+						} else {
+							System.out.println("Item was not found. Please try again.");
+						}
 					}
-				}
-				break;
-				case 7:
+					break;
+				case 6:
+					// SaveManager.saveGame(myPet, "savefile.dat");
 					running = false;
 					System.out.println("Game saved. Goodbye!");
 					break;
 					
+			}
+			
+			if(choice < 1 && choice > 6) {
+				System.out.println("ERROR: Invalid choice. Please enter a number 1 - 6");
+				continue;
 			}
 			
 		}
