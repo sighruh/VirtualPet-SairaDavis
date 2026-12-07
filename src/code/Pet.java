@@ -6,8 +6,8 @@ package code;
 public class Pet {
     // Constants
     private static final int MIN_LEVEL = 0;
-    private static final int MAX_LEVEL = 30;
-    private static final int WARNING_LEVEL = 15;
+    private static final int MAX_LEVEL = 100;
+    private static final int WARNING_LEVEL = 50;
     private static final long INTERVAL_MS = 30000;
 
     // Fields
@@ -28,9 +28,9 @@ public class Pet {
 		super();
 		this.type = type;
 		this.name = name;
-		this.happiness = 20;
-		this.hunger = 20;
-		this.energy = 20;
+		this.happiness = 70;
+		this.hunger = 70;
+		this.energy = 70;
 		this.state = "idle";
 		this.lastUpdate = System.currentTimeMillis();
 		this.tricks = new TrickList();
@@ -44,7 +44,7 @@ public class Pet {
     	updateStats();
         hunger = changeStat(hunger, item.getHungerChange());
         energy = changeStat(energy, item.getEnergyChange());
-        log.addEntry("Fed " + name);
+        log.addEntry("You fed " + name + " with " + item.getName() + ".");
     }
 
     public void play(Item toy) {
@@ -52,21 +52,27 @@ public class Pet {
         state = "playing";
         happiness = changeStat(happiness,toy.getHappinessChange());
         energy = changeStat(energy, -10);
-        log.addEntry("Played with " + name);
+        log.addEntry("Played with " + name + ".");
     }
 
     public void sleep() {
         updateStats();
         state = "sleeping";
-        log.addEntry(name + "went to sleep");
+        log.addEntry(name + "went to sleep.");
     }
 
     public void wakeUp() {
     	updateStats();
-        state = "idle";
-        log.addEntry(name + "woke up");
+        state = "awake";
+        log.addEntry(name + " woke up.");
     }
-
+    
+    public void logActivity(String message) {
+    	if(message != null && !message.trim().isEmpty()) {
+    		log.addEntry(message);
+    	}
+    }
+    
     // Time and stats logic
     public void updateStats() {
     	long currentTime = System.currentTimeMillis();
@@ -77,20 +83,20 @@ public class Pet {
     	for (int i = 0; i < intervals; i++) {
             if (state.equals("sleeping")) {
                 energy = changeStat(energy, 5); // Gain energy while sleeping
-                hunger = changeStat(hunger, -2); // Slowly gets hungry
+                hunger = changeStat(hunger, -1); // Slowly gets hungry
             } else if (state.equals("playing")) {
                 energy = changeStat(energy, -5); // Lose energy faster while playing
                 happiness = changeStat(happiness, 2);
             } else {
                 // Default "idle" state
-                hunger = changeStat(hunger, -3);
+                hunger = changeStat(hunger, -1);
                 energy = changeStat(energy, -1);
             }
             
             // If energy hits the minimum level, make the pet sleep
             if (energy <= MIN_LEVEL) {
                 state = "sleeping";
-                log.addEntry(name + " fell asleep from exhaustion");
+                log.addEntry(name + " fell asleep from exhaustion.");
             }
         }
         
