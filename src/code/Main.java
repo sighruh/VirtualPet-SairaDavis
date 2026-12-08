@@ -59,9 +59,9 @@ public class Main {
 			System.out.println("\n*=*=*=*=Pet Stats=*=*=*=*");
 			System.out.println("Pet type: " + myPet.getType() + "\nPet name: " + myPet.getName());
 			System.out.println("Current state: " + myPet.getState());
-			System.out.println("Hunger: " + myPet.getHunger() + Pet.getMaxLevel());
-			System.out.println("Energy: " + myPet.getEnergy() + Pet.getMaxLevel());
-			System.out.println("Happiness: " + myPet.getHappiness() + Pet.getMaxLevel());
+			System.out.println("Hunger: " + myPet.getHunger() + "/" + Pet.getMaxLevel());
+			System.out.println("Energy: " + myPet.getEnergy() + "/" + Pet.getMaxLevel());
+			System.out.println("Happiness: " + myPet.getHappiness() + "/" + Pet.getMaxLevel());
 			System.out.println("PawPoints: " + myPet.getPoints().getPawPoints());
 			System.out.println("\n*=*=*=*=Recent Activity=*=*=*=*");
 			// Displays recent activity log
