@@ -1,5 +1,7 @@
 // Class: ActivityLog.java
-// Description: Manages and records the pet's actions. Uses node-based linked list. 
+// Description: Manages and records the pet's actions. Uses node-based linked list.
+// Source: Nectir AI helped with skeleton code for the ActivityLog 
+// Source: w3schools on Java StringBuilder
 
 package code;
 
