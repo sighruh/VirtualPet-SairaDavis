@@ -60,6 +60,7 @@ public class Pet {
     	boolean learned = tricks.learnTrick(trickName);
     	if(learned) {
     		log.addEntry(name + " learned " + trickName + ".");
+    		points.addPawPoints(15);
     	}
     	return learned;
     }
