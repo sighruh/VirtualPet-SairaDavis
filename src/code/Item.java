@@ -1,3 +1,6 @@
+// Class: Item.java
+// Description: Allows each item in the game to have a name, description, price, and status effect 
+
 package code;
 
 public class Item {
@@ -21,7 +24,7 @@ public class Item {
 		this.price = price;
 	}
 
-	// Setters and getters
+	// Getters and setters
 	public String getName() {
 		return name;
 	}
