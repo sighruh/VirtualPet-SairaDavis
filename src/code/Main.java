@@ -113,6 +113,7 @@ public class Main {
 					
 					if(enteredFood != null) {
 						myPet.feed(enteredFood);
+						myPet.getPoints().addPawPoints(6);
 					} else {
 						System.out.println("Uh oh. You don't have this item.");
 					}
@@ -125,6 +126,7 @@ public class Main {
 					Item toyItem = myPet.getInventory().useItem(toyChoice);
 					if(toyItem != null) {
 						myPet.play(toyItem);
+						myPet.getPoints().addPawPoints(10);
 						System.out.println("You played with " + myPet.getName() + ".");
 					} else {
 						System.out.println("Oops. You don't have that toy in your inventory at the momement.");
@@ -155,6 +157,7 @@ public class Main {
 					break;
 				case 5: // Wake your pet up
 					myPet.wakeUp();
+					myPet.getPoints().addPawPoints(3);
 					System.out.println("You woke up " + myPet.getName() + ".");
 					break;
 				case 6: // Shop for your pet
