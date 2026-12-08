@@ -1,3 +1,6 @@
+// Class: PawPoints.java
+// Description: Manages the uesr's PawPoints.
+
 package code;
 
 public class PawPoints {
@@ -10,15 +13,15 @@ public class PawPoints {
 	}
 	
 	// Adds points
-	public void addPoints(int amount) {
+	public void addPawPoints(int amount) {
 		if(amount > 0) {
 			points = points + amount;
 		}
 	}
 	
 	// Deducts points
-	public boolean deductPoints(int amount) {
-		if(amount > 0 && points <= amount ) {
+	public boolean deductPawPoints(int amount) {
+		if(amount > 0 && points >= amount ) {
 			points = points - amount;
 			return true;
 		}
@@ -26,12 +29,14 @@ public class PawPoints {
 	}
 	
 	// Getters and setters
-	public int getPoints() {
+	public int getPawPoints() {
 		return points;
 	}
 
-	public void setPoints(int points) {
+	public void setPawPoints(int points) {
+		if(points >= 0) {
 		this.points = points;
+		}
 	}
 
 	// toString
