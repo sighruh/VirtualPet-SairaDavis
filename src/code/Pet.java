@@ -1,5 +1,6 @@
 // Class: Pet.java
-// Description: 
+// Description: This holds the pet's states and handles the pet's behaviors.
+// Source: w3schools on Java System currentTimeMillis() Method
 
 package code;
 
@@ -13,10 +14,10 @@ public class Pet {
     // Fields
     private String type;
     private String name;
-    private int happiness;
+    private int happiness; // higher = more happy
     private int hunger; // higher = more full
     private int energy; // higher = more energy
-    private String state; // "idle", "sleeping", "playing"
+    private String state; // "awake", "sleeping", "playing"
     private long lastUpdate;
     private TrickList tricks;
     private PawPoints points;
@@ -54,11 +55,19 @@ public class Pet {
         energy = changeStat(energy, -10);
         log.addEntry("Played with " + name + ".");
     }
+    
+    public boolean learnTrick(String trickName) {
+    	boolean learned = tricks.learnTrick(trickName);
+    	if(learned) {
+    		log.addEntry(name + " learned " + trickName + ".");
+    	}
+    	return learned;
+    }
 
     public void sleep() {
         updateStats();
         state = "sleeping";
-        log.addEntry(name + "went to sleep.");
+        log.addEntry(name + " went to sleep.");
     }
 
     public void wakeUp() {
@@ -74,6 +83,7 @@ public class Pet {
     }
     
     // Time and stats logic
+    // Source: w3schools on Java System currentTimeMillis() Method
     public void updateStats() {
     	long currentTime = System.currentTimeMillis();
     	long timePassed = currentTime - lastUpdate;

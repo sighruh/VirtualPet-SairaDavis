@@ -1,3 +1,6 @@
+// Class: TrickList.java
+// Description: Manages the new and learned tricks a pet learns.
+
 package code;
 
 import java.util.*;

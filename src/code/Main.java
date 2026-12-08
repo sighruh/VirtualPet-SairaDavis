@@ -1,5 +1,6 @@
 // Class: Main.java
 // Description: Manages the main loop and handles the users choices throughout the game.
+// Source: w3schools on Java Switch
 
 package code;
 
@@ -25,6 +26,7 @@ public class Main {
 			scanner.nextLine();
 			
 			// The user has to choose between 1-6
+			// Source: w3schools on Java Switch
 			switch(petChoice) {
 				case 1: petType = "Cat";
 					Choice = true;
@@ -81,17 +83,19 @@ public class Main {
 			
 			// Menu: These are the options the user can see and choose from.
 			System.out.println("\nWhat would you like to do with your pet?");
-			System.out.println("Enter your choice using 1-6: ");
+			System.out.println("Enter your choice using 1-7: ");
 			System.out.println("1. Give your pet food");
 			System.out.println("2. Play with your pet");
-			System.out.println("3. Put your pet to sleep");
-			System.out.println("4. Wake your pet up");
-			System.out.println("5. Go to the store");
-			System.out.println("6. Exit game");
+			System.out.println("3. Teach your pet a new trick");
+			System.out.println("4. Put your pet to sleep");
+			System.out.println("5. Wake your pet up");
+			System.out.println("6. Go to the store");
+			System.out.println("7. Exit game");
 			int choice = scanner.nextInt();
 			scanner.nextLine();
 			
 			// Choices the user can choose from
+			// Source: w3schools on Java Switch
 			switch(choice) {
 				case 1: // Feed your pet
 					if(myPet.getInventory().isEmpty()) {
@@ -126,15 +130,34 @@ public class Main {
 						System.out.println("Oops. You don't have that toy in your inventory at the momement.");
 					}
 					break;
-				case 3: // Put your pet to sleep
-					myPet.sleep();
-					System.out.println("You put " + myPet.getName() + "to sleep.");
+				case 3: // Teach your pet a trick
+					System.out.println("Choose a trick you want to teach your pet: ");
+					System.out.println("1. Lay down");
+					System.out.println("2. Heel");
+					System.out.println("3. Roll over");
+					System.out.println("4. High five");
+					int trickChoice = scanner.nextInt();
+					scanner.nextLine();
+					
+					String[] tricks = {"Lay down", "Heel", "Roll over", "High five"};
+					if(trickChoice >= 1 && trickChoice <= 4) {
+						String trickName = tricks[trickChoice - 1];
+						if(myPet.learnTrick(trickName)) {
+							System.out.println(myPet.getName() + " has learned " + trickName + ".");
+						} else {
+							System.out.println("Opps. " + myPet.getName() + " already knows this trick.");
+						}
+					}
 					break;
-				case 4: // Wake your pet up
+				case 4: // Put your pet to sleep
+					myPet.sleep();
+					System.out.println("You put " + myPet.getName() + " to sleep.");
+					break;
+				case 5: // Wake your pet up
 					myPet.wakeUp();
 					System.out.println("You woke up " + myPet.getName() + ".");
 					break;
-				case 5: // Shop for your pet
+				case 6: // Shop for your pet
 					boolean shopping = true;
 					while(shopping) {
 						petStore.displayStore();
@@ -153,15 +176,15 @@ public class Main {
 						}
 					}
 					break;
-				case 6: // Close game
+				case 7: // Close game
 					running = false;
 					System.out.println("Goodbye!");
 					break;
 					
 			}
-			// Error shows up if user puts number below 1 and above 6
-			if(choice < 1 || choice > 6) {
-				System.out.println("ERROR: Invalid choice. Please enter a number 1 - 6.");
+			// Error shows up if user puts number below 1 and above 7
+			if(choice < 1 || choice > 7) {
+				System.out.println("ERROR: Invalid choice. Please enter a number 1-7.");
 				continue;
 			}
 			
