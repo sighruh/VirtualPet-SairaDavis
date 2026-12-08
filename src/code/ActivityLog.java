@@ -1,3 +1,6 @@
+// Class: ActivityLog.java
+// Description: Manages and records the pet's actions. Uses node-based linked list. 
+
 package code;
 
 public class ActivityLog {

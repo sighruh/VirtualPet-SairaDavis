@@ -1,7 +1,7 @@
 // Class: Store.java
 // Description: Allows the user to buy items using PawPoints. 
-// The store inventory changes depending on the time of year.
-// This class uses a HashMap
+// The store inventory changes depending on the time of year. This class uses a HashMap
+// Source: w3schools on Java HashMaps
 
 package code;
 
@@ -9,6 +9,7 @@ import java.util.*;
 import java.time.LocalDate;
 
 public class Store {
+	// Source: w3schools on Java HashMaps
 	private HashMap<String, Item> inventory = new HashMap<>();
 
 	// Constructor
@@ -28,12 +29,13 @@ public class Store {
 	}
 
 	// This is the regular inventory that is accessible all-year round
+	// Source: w3schools on Java HashMaps
 	private void DefaultInventory() {
 		// Food and Drinks
-		inventory.put("kibble", new Item("kibble", "a crunchy filling meal.", 10, 6, 6, 10)); 
-		inventory.put("seeds", new Item("seeds", "a meal of assorted seeds.", 8, 6, 6, 8));
-		inventory.put("insects", new Item("insects", "a high protien meal.", 8, 6, 6, 8));
-		inventory.put("fruits", new Item("fruit", "a sweet hearty meal.", 10, 6, 6, 10));
+		inventory.put("kibble", new Item("kibble", "a crunchy filling meal.", 10, 8, 6, 10)); 
+		inventory.put("seeds", new Item("seeds", "a meal of assorted seeds.", 10, 8, 6, 8));
+		inventory.put("insects", new Item("insects", "a high protien meal.", 10, 8, 6, 8));
+		inventory.put("fruits", new Item("fruit", "a sweet hearty meal.", 10, 8, 6, 10));
 		inventory.put("veggies", new Item("veggies", "a meal rich in nutrients and fiber.", 10, 6, 6, 10));
 		inventory.put("water", new Item("water", "a cool refreshing drink.", 6, 6, 5, 6));
 		// Toys
@@ -45,6 +47,7 @@ public class Store {
 	}
 
 	// This is the seasonal inventory unlocked during certain times of the year
+	// Source: w3schools on Java HashMaps
 	public void SeasonalInventory() {
 		int currentMonth = LocalDate.now().getMonthValue();
 

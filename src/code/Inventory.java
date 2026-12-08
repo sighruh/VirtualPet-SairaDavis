@@ -8,10 +8,10 @@ public class Inventory {
 	private HashMap<String, Item> myItems = new HashMap<>();
 	
 	// Displays the user's inventory
-	public void displayInventory() {
-		System.out.println("====Inventory====");
+	public void displayUserInventory() {
+		System.out.println("*=*=*=*=Inventory=*=*=*=*");
 		if(myItems.isEmpty()) {
-			System.out.println("Inventory is currently empty.");
+			System.out.println("Your inventory is currently empty.");
 		} else {
 			for(Item item: myItems.values()) {
 				System.out.println(item.getName());
